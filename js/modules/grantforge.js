@@ -50,7 +50,7 @@ export function makeGrantForge(config, ctx) {
     const name = String(rec.name || '').trim();
     if (!name) return { ok: false, error: 'Enter a draft name.' };
     if (Number(draftLimit.remaining()) <= 0) {
-      return { ok: false, error: 'Draft limit reached for this month (up to ' + draftLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Draft limit reached for this month (up to ' + draftLimit.max + '). Pro removes the limit.' };
     }
     const secs = normalizeSections(sections);
     const checks = normalizeChecklist(checklist);
@@ -85,7 +85,7 @@ export function makeGrantForge(config, ctx) {
   async function generateFramework(input, opts) {
     opts = opts || {};
     if (!ctx.pro.isPro() && !aiLimit.canUse()) {
-      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + ' generations). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + ' generations). Pro removes the limit.' };
     }
     if (opts.mock) {
       aiLimit.recordUsage();
@@ -241,7 +241,7 @@ export function makeGrantForge(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Grant drafts</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($24) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($24)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>New draft</h3>' +
